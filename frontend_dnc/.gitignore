@@ -1,0 +1,14 @@
+# Dependencias y artefactos generados
+node_modules/
+dist/
+android/.gradle/
+android/build/
+android/app/build/
+
+# Credenciales de firma del APK: nunca versionar
+android/keystore.properties
+android/*.keystore
+
+# Variables de entorno locales
+.env.local
+.env.*.local

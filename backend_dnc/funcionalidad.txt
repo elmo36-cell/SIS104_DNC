@@ -1,0 +1,121 @@
+Rebuildo el APK con el diseño actual del frontend y verifico firma y endpoint. Primero veo si hay cambios posteriores al último build:
+
+No hay cambios nuevos pendientes, pero rearmo el APK igual para que salga del build actual. Lanzó build + sync + release:
+
+APK regenerado con el diseño actual del frontend. Verificado dentro del paquete: el CSS del tema neón (`--nexus-*`) está incluido, el nombre de app es **DNC**, `versionCode 1 / versionName 1.0`, firma `CN=DNC Sucre` y endpoint `http://192.168.1.9:3000/api/v1/`.
+
+**Ubicación del APK (3,86 MB):**
+```
+D:\sis257\nest_Dnc\frontend_dnc\android\app\build\outputs\apk\release\app-release.apk
+```
+
+## Comandos para iniciar todo (en este orden)
+
+**1. Base de datos (Docker)**
+
+```bash
+# si Docker Desktop no está abierto:
+powershell.exe -NoProfile -Command 'Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"'
+
+# esperar ~40s y arrancar el contenedor
+docker start dnc_postgres
+docker ps --format "{{.Names}} {{.Status}}"   # debe decir healthy
+```
+
+**2. Backend (API en el puerto 3000, escuchando en toda la red)**
+
+```bash
+cd /d/sis257/nest_Dnc/backend_dnc
+DB_HOST=127.0.0.1 DB_PORT=5433 DB_USERNAME=usr_dnc_pantallas \
+DB_PASSWORD=DncPantallas2026 DB_NAME=dnc_pantallas PORT=3000 npm run start:dev
+```
+Comprobación: `curl http://127.0.0.1:3000/api/v1/categorias` → 200. Swagger: `http://192.168.1.9:3000/api`
+
+**3. Instalar / actualizar el APK en el teléfono**
+
+```bash
+ADB="/c/Users/ASUS/AppData/Local/Android/Sdk/platform-tools/adb.exe"
+"$ADB" devices                      # el teléfono debe aparecer como "device"
+"$ADB" install -r "/d/sis257/nest_Dnc/frontend_dnc/android/app/build/outputs/apk/release/app-release.apk"
+"$ADB" shell monkey -p bo.dnc.sucre -c android.intent.category.LAUNCHER 1   # abre la app
+```
+Si ya tenías instalada la versión de prueba (firma distinta), primero: `"$ADB" uninstall bo.dnc.sucre`.
+
+**4. Recompilar cuando cambies el frontend**
+
+```bash
+cd /d/sis257/nest_Dnc/frontend_dnc
+npm run build && npx cap sync android
+cd android && JAVA_HOME="$HOME/.jdks/jbr-21.0.11" ./gradlew assembleRelease --no-daemon
+```
+Si la IP de la PC cambia, editá `frontend_dnc/.env.production` con la nueva IP antes de este bloque.
+
+## Falta un paso tuyo para que la app conecte
+
+El puerto 3000 sigue bloqueado por el firewall (tu Wi-Fi figura como red **Pública**) y rechazaste el comando automático. Sin eso el APK abre pero muestra error de conexión. A mano:
+
+`Win + R` → `wf.msc` → **Reglas de entrada** → **Nueva regla…** → **Puerto** → **TCP** → `3000` → **Permitir** → marcar los 3 perfiles → nombre `DNC API 3000`.
+
+Prueba definitiva: desde el **navegador del teléfono** abrí `http://192.168.1.9:3000/api`. Si carga el Swagger, la app va a andar.
+
+**Estado actual verificado:** `dnc_postgres` healthy, API respondiendo 200 en `127.0.0.1:3000`, APK firmado y con el tema incluido. **No verifiqué:** instalación ni ejecución en el teléfono (no hay dispositivo conectado por USB) ni la conexión por Wi-Fi, que depende del paso del firewall.Rebuildo el APK con el diseño actual del frontend y verifico firma y endpoint. Primero veo si hay cambios posteriores al último build:
+
+No hay cambios nuevos pendientes, pero rearmo el APK igual para que salga del build actual. Lanzó build + sync + release:
+
+APK regenerado con el diseño actual del frontend. Verificado dentro del paquete: el CSS del tema neón (`--nexus-*`) está incluido, el nombre de app es **DNC**, `versionCode 1 / versionName 1.0`, firma `CN=DNC Sucre` y endpoint `http://192.168.1.9:3000/api/v1/`.
+
+**Ubicación del APK (3,86 MB):**
+```
+D:\sis257\nest_Dnc\frontend_dnc\android\app\build\outputs\apk\release\app-release.apk
+```
+
+## Comandos para iniciar todo (en este orden)
+
+**1. Base de datos (Docker)**
+
+```bash
+# si Docker Desktop no está abierto:
+powershell.exe -NoProfile -Command 'Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"'
+
+# esperar ~40s y arrancar el contenedor
+docker start dnc_postgres
+docker ps --format "{{.Names}} {{.Status}}"   # debe decir healthy
+```
+
+**2. Backend (API en el puerto 3000, escuchando en toda la red)**
+
+```bash
+cd /d/sis257/nest_Dnc/backend_dnc
+DB_HOST=127.0.0.1 DB_PORT=5433 DB_USERNAME=usr_dnc_pantallas \
+DB_PASSWORD=DncPantallas2026 DB_NAME=dnc_pantallas PORT=3000 npm run start:dev
+```
+Comprobación: `curl http://127.0.0.1:3000/api/v1/categorias` → 200. Swagger: `http://192.168.1.9:3000/api`
+
+**3. Instalar / actualizar el APK en el teléfono**
+
+```bash
+ADB="/c/Users/ASUS/AppData/Local/Android/Sdk/platform-tools/adb.exe"
+"$ADB" devices                      # el teléfono debe aparecer como "device"
+"$ADB" install -r "/d/sis257/nest_Dnc/frontend_dnc/android/app/build/outputs/apk/release/app-release.apk"
+"$ADB" shell monkey -p bo.dnc.sucre -c android.intent.category.LAUNCHER 1   # abre la app
+```
+Si ya tenías instalada la versión de prueba (firma distinta), primero: `"$ADB" uninstall bo.dnc.sucre`.
+
+**4. Recompilar cuando cambies el frontend**
+
+```bash
+cd /d/sis257/nest_Dnc/frontend_dnc
+npm run build && npx cap sync android
+cd android && JAVA_HOME="$HOME/.jdks/jbr-21.0.11" ./gradlew assembleRelease --no-daemon
+```
+Si la IP de la PC cambia, editá `frontend_dnc/.env.production` con la nueva IP antes de este bloque.
+
+## Falta un paso tuyo para que la app conecte
+
+El puerto 3000 sigue bloqueado por el firewall (tu Wi-Fi figura como red **Pública**) y rechazaste el comando automático. Sin eso el APK abre pero muestra error de conexión. A mano:
+
+`Win + R` → `wf.msc` → **Reglas de entrada** → **Nueva regla…** → **Puerto** → **TCP** → `3000` → **Permitir** → marcar los 3 perfiles → nombre `DNC API 3000`.
+
+Prueba definitiva: desde el **navegador del teléfono** abrí `http://192.168.1.9:3000/api`. Si carga el Swagger, la app va a andar.
+
+**Estado actual verificado:** `dnc_postgres` healthy, API respondiendo 200 en `127.0.0.1:3000`, APK firmado y con el tema incluido. **No verifiqué:** instalación ni ejecución en el teléfono (no hay dispositivo conectado por USB) ni la conexión por Wi-Fi, que depende del paso del firewall.

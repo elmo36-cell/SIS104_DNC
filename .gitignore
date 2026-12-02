@@ -1,0 +1,77 @@
+# =========================================================
+#  DNC · lo que NO se sube al repositorio
+# =========================================================
+
+# --- Dependencias ---
+node_modules/
+jspm_packages/
+
+# --- Compilados del frontend y del backend ---
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+.vite/
+coverage/
+.nyc_output/
+
+# --- Android / Gradle ---
+frontend_dnc/android/.gradle/
+frontend_dnc/android/build/
+frontend_dnc/android/app/build/
+frontend_dnc/android/local.properties
+frontend_dnc/android/captures/
+frontend_dnc/android/capacitor-cordova-android-plugins/
+frontend_dnc/android/app/src/main/assets/public/
+frontend_dnc/android/app/src/main/assets/capacitor.config.json
+frontend_dnc/android/app/src/main/assets/capacitor.plugins.json
+*.apk
+*.aab
+*.ap_
+*.aar
+*.dex
+*.class
+*.hprof
+
+# --- Credenciales de firma del APK (NUNCA subir) ---
+*.keystore
+*.jks
+key.properties
+keystore.properties
+frontend_dnc/android/dnc-release.keystore
+
+# --- Variables de entorno (secretos, IPs y licencias) ---
+.env
+.env.*
+!.env.sample
+!.env.example
+!.env.sample.*
+*.local
+
+# --- Logs y temporales ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+pids/
+*.pid
+*.seed
+*.pid.lock
+.cache/
+tmp/
+temp/
+
+# --- Editores / sistema operativo ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+*.orig
+*.rej

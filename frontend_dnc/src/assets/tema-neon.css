@@ -1,0 +1,1348 @@
+/* ==========================================================================
+   DNC · Tema neón oscuro
+   Identidad visual de la referencia (móvil 390x844): fondo azul noche, tarjetas
+   redondeadas, acentos cian y violeta, botones con degradado.
+   Se importa después de app.css, así que redefine la paleta y las superficies
+   sin tocar la estructura ni la lógica de las vistas.
+   ========================================================================== */
+
+:root {
+  /* Marca */
+  --nexus-ink: #050813;
+  --nexus-ink-soft: #0a1120;
+  --nexus-ink-line: rgba(148, 163, 184, 0.14);
+  --nexus-accent: #22d3ee;
+  --nexus-accent-strong: #67e8f9;
+  --nexus-accent-soft: rgba(34, 211, 238, 0.13);
+  --nexus-gold-glow: rgba(34, 211, 238, 0.35);
+  --nexus-violet: #8b5cf6;
+
+  /* Superficies */
+  --nexus-bg: #050813;
+  --nexus-surface: #0d1729;
+  --nexus-surface-soft: #0a1322;
+  --nexus-border: rgba(148, 163, 184, 0.16);
+  --nexus-text: #e8eefb;
+  --nexus-muted: #93a4c0;
+
+  /* Semánticos */
+  --nexus-success: #34d399;
+  --nexus-danger: #f87171;
+
+  /* Formas */
+  --nexus-radius-sm: 12px;
+  --nexus-radius: 18px;
+  --nexus-radius-lg: 26px;
+
+  /* Sombras sobre fondo oscuro */
+  --nexus-shadow-xs: 0 2px 6px rgba(2, 6, 16, 0.4);
+  --nexus-shadow-sm: 0 10px 24px rgba(2, 6, 16, 0.45);
+  --nexus-shadow-md: 0 18px 40px rgba(2, 6, 16, 0.55);
+  --nexus-shadow-lg: 0 30px 70px rgba(2, 6, 16, 0.65);
+
+  /* Bootstrap */
+  --bs-body-color: #e8eefb;
+  --bs-body-bg: #050813;
+  --bs-border-color: rgba(148, 163, 184, 0.16);
+  --bs-secondary-color: #93a4c0;
+}
+
+/* PrimeVue: primario cian y formularios oscuros */
+html:root,
+html.app-dark:root {
+  --p-primary-50: #ecfeff;
+  --p-primary-100: #cffafe;
+  --p-primary-200: #a5f3fc;
+  --p-primary-300: #67e8f9;
+  --p-primary-400: #22d3ee;
+  --p-primary-500: #06b6d4;
+  --p-primary-600: #0891b2;
+  --p-primary-700: #0e7490;
+  --p-primary-800: #155e75;
+  --p-primary-900: #164e63;
+  --p-primary-950: #083344;
+  --p-primary-color: #22d3ee;
+  --p-primary-contrast-color: #04121c;
+  --p-primary-hover-color: #67e8f9;
+  --p-primary-active-color: #a5f3fc;
+  --p-inputtext-border-radius: 12px;
+  --p-button-border-radius: 12px;
+
+  /* Superficies de los componentes que dibuja PrimeVue */
+  --p-content-background: #0b1425;
+  --p-content-border-color: rgba(148, 163, 184, 0.18);
+  --p-content-color: #e8eefb;
+  --p-overlay-popover-background: #0b1425;
+  --p-overlay-popover-border-color: rgba(148, 163, 184, 0.18);
+  --p-overlay-modal-background: rgba(2, 6, 16, 0.72);
+  --p-text-color: #e8eefb;
+  --p-text-muted-color: #93a4c0;
+}
+
+body {
+  background-color: var(--nexus-bg);
+  color: var(--nexus-text);
+}
+
+.app-shell {
+  background:
+    radial-gradient(900px 460px at 8% -240px, rgba(34, 211, 238, 0.16), transparent 70%),
+    radial-gradient(820px 460px at 96% 2%, rgba(139, 92, 246, 0.16), transparent 72%),
+    var(--nexus-bg);
+}
+
+::selection {
+  background: var(--nexus-accent);
+  color: #04121c;
+}
+
+:focus-visible {
+  outline-color: var(--nexus-accent);
+}
+
+* {
+  scrollbar-color: #1e2d47 transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #1e2d47;
+  background-clip: padding-box;
+}
+
+a {
+  color: var(--nexus-accent-strong);
+}
+
+a:hover {
+  color: #a5f3fc;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: #f8fafc;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera
+   -------------------------------------------------------------------------- */
+
+.nexus-nav {
+  background: rgba(5, 9, 20, 0.9);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+  box-shadow: 0 12px 32px rgba(2, 6, 16, 0.55);
+}
+
+.nexus-nav::after {
+  background: linear-gradient(90deg, transparent, #22d3ee, #8b5cf6, transparent);
+}
+
+.nexus-brand {
+  color: #f8fafc;
+  letter-spacing: 0.08em;
+}
+
+.nexus-brand:hover {
+  color: #fff;
+}
+
+.nexus-brand__mark {
+  background: linear-gradient(145deg, #22d3ee 0%, #6366f1 55%, #8b5cf6 100%);
+  color: #04121c;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.4),
+    0 10px 26px rgba(34, 211, 238, 0.28);
+}
+
+.nexus-brand__text small {
+  color: #67e8f9;
+}
+
+.nexus-brand__text {
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .nexus-brand {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .nexus-brand__mark {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.dnc-branch {
+  border-color: rgba(34, 211, 238, 0.38);
+  background: rgba(34, 211, 238, 0.1);
+  color: #a5f3fc;
+}
+
+.nexus-link {
+  color: #b6c5dc;
+}
+
+.nexus-link:hover {
+  background-color: rgba(148, 163, 184, 0.1);
+  color: #fff;
+}
+
+.nexus-link.is-active {
+  background: linear-gradient(120deg, rgba(34, 211, 238, 0.22), rgba(139, 92, 246, 0.2));
+  color: #a5f3fc;
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35);
+}
+
+.nexus-user {
+  border-color: rgba(148, 163, 184, 0.18);
+  background-color: rgba(148, 163, 184, 0.06);
+}
+
+.nexus-user__name {
+  color: #e8eefb;
+}
+
+.nexus-role {
+  background-color: rgba(139, 92, 246, 0.24);
+  color: #ddd6fe;
+}
+
+.nexus-role--admin {
+  background-color: rgba(34, 211, 238, 0.2);
+  color: #a5f3fc;
+}
+
+.nexus-role--vendedor {
+  background-color: rgba(52, 211, 153, 0.2);
+  color: #a7f3d0;
+}
+
+.nexus-icon-btn,
+.nexus-carrito {
+  border-color: rgba(148, 163, 184, 0.2);
+  background-color: rgba(148, 163, 184, 0.07);
+  color: #dbeafe;
+}
+
+.nexus-icon-btn:hover,
+.nexus-carrito:hover {
+  background-color: rgba(34, 211, 238, 0.16);
+  border-color: rgba(34, 211, 238, 0.6);
+}
+
+.nexus-cart__badge {
+  border-color: #050813;
+  background: linear-gradient(140deg, #22d3ee, #8b5cf6);
+  color: #04121c;
+}
+
+.nexus-mobile-panel {
+  background: #080f1d;
+  border-top-color: rgba(148, 163, 184, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Hero / portada
+   -------------------------------------------------------------------------- */
+
+.nexus-hero {
+  background:
+    radial-gradient(780px 360px at 82% -30%, rgba(34, 211, 238, 0.24), transparent 68%),
+    radial-gradient(620px 340px at 2% 110%, rgba(139, 92, 246, 0.24), transparent 72%),
+    linear-gradient(150deg, #050913 0%, #0a1324 55%, #070d1a 100%);
+}
+
+.nexus-hero::after {
+  background: linear-gradient(90deg, #22d3ee, #8b5cf6 55%, transparent);
+}
+
+.nexus-hero__glow {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+.nexus-hero__eyebrow {
+  border-color: rgba(34, 211, 238, 0.42);
+  background-color: rgba(34, 211, 238, 0.12);
+  color: #a5f3fc;
+}
+
+.nexus-hero__title {
+  color: #f8fafc;
+}
+
+.nexus-hero__title em {
+  background: linear-gradient(96deg, #67e8f9, #22d3ee 45%, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.nexus-hero__text {
+  color: #b6c5dc;
+}
+
+.hero-stat {
+  border-color: rgba(148, 163, 184, 0.16);
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.hero-stat:hover {
+  border-color: rgba(34, 211, 238, 0.6);
+}
+
+.hero-stat__value {
+  color: #67e8f9;
+}
+
+.hero-stat__label {
+  color: #93a4c0;
+}
+
+.hero-highlights {
+  color: #b6c5dc;
+}
+
+.hero-highlights i {
+  color: var(--nexus-accent);
+}
+
+.hero-panel {
+  background-color: rgba(11, 20, 37, 0.82) !important;
+  border-color: rgba(34, 211, 238, 0.24) !important;
+}
+
+.hero-panel__list {
+  color: #c3d0e4;
+}
+
+.hero-panel__foot {
+  border-top-color: rgba(34, 211, 238, 0.3);
+  color: #a5f3fc;
+}
+
+/* --------------------------------------------------------------------------
+   Páginas, tarjetas y filtros
+   -------------------------------------------------------------------------- */
+
+.page-title {
+  color: #f8fafc;
+}
+
+.page-header::after {
+  background: linear-gradient(90deg, #22d3ee, rgba(139, 92, 246, 0.35) 45%, transparent);
+}
+
+.page-subtitle,
+.catalog-head__text,
+.muted {
+  color: var(--nexus-muted) !important;
+}
+
+.section-label {
+  color: var(--nexus-accent-strong);
+}
+
+.surface-card,
+.info-card,
+.filter-bar {
+  background: linear-gradient(180deg, #0d1729, #0a1322);
+  border-color: var(--nexus-border);
+  box-shadow: var(--nexus-shadow-sm);
+}
+
+.info-card--accent {
+  border-top-color: var(--nexus-accent);
+}
+
+.warehouse-item,
+.warehouse-articulo {
+  background-color: #0b1526;
+  border-color: var(--nexus-border);
+  border-left-color: var(--nexus-accent);
+}
+
+.warehouse-item__address,
+.contact-row .small {
+  color: var(--nexus-muted);
+}
+
+.contact-row {
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+.contact-row__name {
+  color: #eef4ff;
+}
+
+.catalog-head__stat {
+  background: linear-gradient(180deg, #0d1729, #0a1322);
+  border-color: var(--nexus-border);
+}
+
+.catalog-head__stat span {
+  color: var(--nexus-accent-strong);
+}
+
+.catalog-head__stat small {
+  color: var(--nexus-muted);
+}
+
+.brand-chip {
+  background-color: #0d1729;
+  border-color: var(--nexus-border);
+  color: #cbd5e1;
+}
+
+.brand-chip:hover {
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25);
+}
+
+.brand-chip.is-active {
+  border-color: var(--nexus-accent);
+  background-color: rgba(34, 211, 238, 0.16);
+  color: #a5f3fc;
+}
+
+.brand-chip__logo {
+  background: #0b1526;
+}
+
+.brand-chip__initial {
+  background-color: #0b1526;
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas de producto (catálogo)
+   -------------------------------------------------------------------------- */
+
+.product-card {
+  background: linear-gradient(180deg, #0e1a2e, #0a1322);
+  border-color: var(--nexus-border);
+  box-shadow: var(--nexus-shadow-xs);
+}
+
+.product-card:hover {
+  border-color: rgba(34, 211, 238, 0.6);
+  box-shadow:
+    0 22px 44px rgba(2, 6, 16, 0.6),
+    0 0 0 1px rgba(34, 211, 238, 0.32);
+}
+
+.product-card__media {
+  background: radial-gradient(360px 200px at 50% 0%, #16243c, #060b16 72%);
+}
+
+.product-card__media::after {
+  background: linear-gradient(180deg, transparent 55%, rgba(3, 8, 18, 0.6));
+}
+
+.product-card__tag--left {
+  background: linear-gradient(120deg, #22d3ee, #8b5cf6);
+  color: #04121c;
+  box-shadow: 0 6px 16px rgba(34, 211, 238, 0.35);
+}
+
+.product-card__tag--ok {
+  background-color: rgba(16, 185, 129, 0.9);
+}
+
+.product-card__tag--out {
+  background-color: rgba(248, 113, 113, 0.9);
+}
+
+.product-card__meta {
+  color: #8fa3c0;
+}
+
+.product-card__title {
+  color: #f1f5f9;
+}
+
+.product-card__specs {
+  color: var(--nexus-muted);
+}
+
+.product-card__specs span strong {
+  color: #cbd5e1;
+}
+
+.product-card__footer {
+  border-top-color: rgba(148, 163, 184, 0.16);
+}
+
+/* Catálogo: tarjetas más chicas y parejas, con la foto menos protagónica para
+   que entren más productos por fila sin perder legibilidad. */
+.product-card--compact .product-card__media {
+  aspect-ratio: 16 / 9;
+}
+
+.product-card--compact .product-card__body {
+  gap: 0.25rem;
+  padding: 0.6rem 0.65rem 0.7rem;
+}
+
+.product-card--compact .product-card__meta {
+  font-size: 0.55rem;
+}
+
+.product-card--compact .product-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.product-card--compact .product-card__footer {
+  padding-top: 0.5rem;
+}
+
+.product-card--compact .price {
+  font-size: 0.92rem;
+}
+
+.product-card--compact .mini-tag {
+  padding: 0.12rem 0.4rem;
+  font-size: 0.55rem;
+}
+
+.product-card--compact .product-card__tag {
+  top: 0.5rem;
+  padding: 0.18rem 0.48rem;
+  font-size: 0.56rem;
+}
+
+.product-card--compact .product-card__tag--left {
+  left: 0.5rem;
+}
+
+.product-card--compact .product-card__tag--right {
+  right: 0.5rem;
+}
+
+.product-card--compact .product-card__add {
+  padding: 0.32rem 0.6rem;
+  font-size: 0.74rem;
+}
+
+.skeleton-card--compact {
+  min-height: 210px;
+}
+
+.price {
+  color: #f8fafc;
+}
+
+.price small {
+  color: var(--nexus-muted);
+}
+
+.mini-tag {
+  background-color: rgba(34, 211, 238, 0.14);
+  color: #a5f3fc;
+}
+
+.mini-tag--ghost {
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   Botones
+   -------------------------------------------------------------------------- */
+
+.btn {
+  font-weight: 700;
+}
+
+.btn-primary {
+  --bs-btn-bg: #22d3ee;
+  --bs-btn-border-color: transparent;
+  --bs-btn-color: #04121c;
+  --bs-btn-hover-bg: #67e8f9;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-hover-color: #04121c;
+  --bs-btn-active-bg: #06b6d4;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-active-color: #04121c;
+  --bs-btn-disabled-bg: #164e63;
+  --bs-btn-disabled-border-color: transparent;
+  --bs-btn-disabled-color: #a5f3fc;
+  background-image: linear-gradient(100deg, #8b5cf6, #22d3ee);
+  box-shadow: 0 10px 24px rgba(34, 211, 238, 0.22);
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled,
+.btn-info:disabled,
+.btn-info.disabled {
+  background-image: none;
+  background-color: rgba(34, 211, 238, 0.16);
+  color: #67e8f9;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.btn-info {
+  --bs-btn-bg: #22d3ee;
+  --bs-btn-border-color: transparent;
+  --bs-btn-color: #04121c;
+  --bs-btn-hover-bg: #67e8f9;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-hover-color: #04121c;
+  --bs-btn-active-bg: #06b6d4;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-active-color: #04121c;
+  --bs-btn-disabled-bg: #164e63;
+  --bs-btn-disabled-border-color: transparent;
+  --bs-btn-disabled-color: #a5f3fc;
+  background-image: linear-gradient(100deg, #22d3ee, #8b5cf6);
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.22);
+  font-weight: 800;
+}
+
+.btn-outline-light {
+  --bs-btn-color: #d7e5f7;
+  --bs-btn-border-color: rgba(148, 163, 184, 0.4);
+  --bs-btn-hover-bg: rgba(34, 211, 238, 0.16);
+  --bs-btn-hover-border-color: rgba(34, 211, 238, 0.7);
+  --bs-btn-hover-color: #a5f3fc;
+  --bs-btn-active-bg: rgba(34, 211, 238, 0.24);
+  --bs-btn-active-color: #fff;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #cbd5e1;
+  --bs-btn-border-color: rgba(148, 163, 184, 0.32);
+  --bs-btn-hover-bg: rgba(148, 163, 184, 0.14);
+  --bs-btn-hover-border-color: rgba(148, 163, 184, 0.55);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: rgba(148, 163, 184, 0.2);
+  --bs-btn-active-color: #fff;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #67e8f9;
+  --bs-btn-border-color: rgba(34, 211, 238, 0.5);
+  --bs-btn-hover-bg: rgba(34, 211, 238, 0.16);
+  --bs-btn-hover-border-color: #22d3ee;
+  --bs-btn-hover-color: #a5f3fc;
+  --bs-btn-active-bg: rgba(34, 211, 238, 0.24);
+  --bs-btn-active-color: #fff;
+}
+
+.btn-link {
+  color: var(--nexus-accent-strong);
+}
+
+.btn-success {
+  --bs-btn-bg: #059669;
+  --bs-btn-border-color: #059669;
+  --bs-btn-hover-bg: #10b981;
+  --bs-btn-hover-border-color: #10b981;
+}
+
+/* --------------------------------------------------------------------------
+   Tablas
+   -------------------------------------------------------------------------- */
+
+.nexus-table,
+.table.nexus-table,
+.table,
+table.w-full {
+  background-color: #0c1526;
+  border-color: var(--nexus-border);
+  box-shadow: var(--nexus-shadow-sm);
+  color: var(--nexus-text);
+}
+
+.nexus-table thead th,
+.table > thead > tr > th,
+table.w-full thead th,
+table.w-full thead tr.surface-200 > th {
+  background: linear-gradient(180deg, #101d33, #0a1322);
+  color: #a5f3fc !important;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.nexus-table tbody td,
+.nexus-table tbody th,
+.table > tbody > tr > td,
+table.w-full tbody td {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  color: #dbe6f7;
+}
+
+.nexus-table tbody tr:hover td,
+.table > tbody > tr:hover > td,
+table.w-full tbody tr:hover td {
+  background-color: rgba(34, 211, 238, 0.06);
+}
+
+.table-dark > thead > tr > th {
+  color: #a5f3fc !important;
+  background: #0a1322 !important;
+}
+
+.nexus-table .cell-muted {
+  color: var(--nexus-muted);
+}
+
+.nexus-table__thumb,
+.nexus-table__thumb--wide {
+  background-color: #0b1526;
+  border-color: var(--nexus-border);
+}
+
+.badge.bg-light,
+.bg-light {
+  background-color: #12203a !important;
+  color: #dbe6f7 !important;
+}
+
+.bg-info {
+  background-color: rgba(34, 211, 238, 0.9) !important;
+  color: #04121c !important;
+}
+
+.bg-info-subtle {
+  background-color: rgba(34, 211, 238, 0.14) !important;
+  color: #a5f3fc !important;
+}
+
+.border {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+.text-dark {
+  color: #eef4ff !important;
+}
+
+.text-secondary {
+  color: var(--nexus-muted) !important;
+}
+
+.text-brand {
+  color: var(--nexus-accent-strong) !important;
+}
+
+.alert-warning {
+  background-color: rgba(251, 146, 60, 0.12);
+  border-color: rgba(251, 146, 60, 0.4);
+  color: #fed7aa;
+}
+
+.alert-warning .btn {
+  --bs-btn-color: #fed7aa;
+  --bs-btn-border-color: rgba(251, 146, 60, 0.5);
+}
+
+.alert-danger {
+  background-color: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+}
+
+/* --------------------------------------------------------------------------
+   Formularios
+   -------------------------------------------------------------------------- */
+
+.form-control,
+.form-select {
+  background-color: #0b1526;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: var(--nexus-text);
+}
+
+.form-control::placeholder {
+  color: #64748b;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: #0a1120;
+  color: #7f8fa8;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #0b1526;
+  border-color: var(--nexus-accent);
+  color: var(--nexus-text);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+
+.form-label {
+  color: #c3d0e4;
+}
+
+.form-check-input {
+  background-color: #0b1526;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.form-check-input:checked {
+  background-color: var(--nexus-accent);
+  border-color: var(--nexus-accent);
+}
+
+.form-check-label {
+  color: #cbd5e1;
+}
+
+.form-select option {
+  background-color: #0b1526;
+  color: var(--nexus-text);
+}
+
+/* --------------------------------------------------------------------------
+   PrimeVue
+   -------------------------------------------------------------------------- */
+
+.p-inputtext,
+.p-select,
+.p-inputnumber-input,
+.p-textarea {
+  background-color: #0b1526 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: var(--nexus-text) !important;
+}
+
+.p-inputtext::placeholder {
+  color: #64748b !important;
+}
+
+.p-inputtext:enabled:focus,
+.p-select:not(.p-disabled).p-focus,
+.p-inputnumber-input:enabled:focus {
+  border-color: var(--nexus-accent) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18) !important;
+}
+
+.p-select-label,
+.p-select-option,
+.p-select-dropdown {
+  color: var(--nexus-text) !important;
+}
+
+.p-select-overlay,
+.p-menu,
+.p-popover,
+.p-dialog,
+.p-drawer {
+  background: #0b1425 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: var(--nexus-text) !important;
+}
+
+.p-dialog .p-dialog-header,
+.p-dialog .p-dialog-content,
+.p-dialog .p-dialog-footer,
+.p-drawer .p-drawer-header,
+.p-drawer .p-drawer-content,
+.p-drawer .p-drawer-footer {
+  background: transparent !important;
+  color: var(--nexus-text) !important;
+}
+
+.p-dialog .p-dialog-header,
+.p-drawer .p-drawer-header {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.p-dialog .p-dialog-header .p-dialog-title,
+.p-drawer .p-drawer-title {
+  color: #f8fafc;
+}
+
+.p-dialog .p-dialog-header-icon,
+.p-drawer .p-drawer-close {
+  color: var(--nexus-muted);
+}
+
+.p-dialog-mask {
+  background-color: rgba(2, 6, 16, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.p-select-option:hover,
+.p-select-option.p-focus,
+.p-menu .p-menuitem-link:hover,
+.p-menu .p-menuitem-content:hover {
+  background: rgba(34, 211, 238, 0.14) !important;
+  color: #fff !important;
+}
+
+.p-select-option.p-selected {
+  background: rgba(34, 211, 238, 0.2) !important;
+  color: #a5f3fc !important;
+}
+
+.p-menu .p-menuitem-link,
+.p-menu .p-menuitem-content {
+  color: var(--nexus-text);
+}
+
+.p-button {
+  font-weight: 700;
+}
+
+.p-button:not(.p-button-text):not(.p-button-outlined):not(.p-button-secondary) {
+  background: linear-gradient(100deg, #8b5cf6, #22d3ee);
+  border-color: transparent;
+  color: #04121c;
+}
+
+.p-button.p-button-secondary {
+  background: #12203a;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #dbe6f7;
+}
+
+.p-button.p-button-info {
+  background: linear-gradient(100deg, #22d3ee, #8b5cf6);
+  border-color: transparent;
+  color: #04121c;
+}
+
+.p-button.p-button-danger {
+  background: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+.p-inputgroup-addon {
+  background: #101d33;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: var(--nexus-accent-strong);
+}
+
+.p-inputnumber-button {
+  background: #12203a !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #cbd5e1 !important;
+}
+
+.p-checkbox-box {
+  background: #0b1526;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.p-checkbox-checked .p-checkbox-box {
+  background: var(--nexus-accent);
+  border-color: var(--nexus-accent);
+  color: #04121c;
+}
+
+/* --------------------------------------------------------------------------
+   Login
+   -------------------------------------------------------------------------- */
+
+.login-card {
+  background-color: #0b1424;
+  border-color: var(--nexus-border);
+  box-shadow: var(--nexus-shadow-lg);
+}
+
+.login-aside {
+  background:
+    radial-gradient(520px 280px at 18% 0%, rgba(34, 211, 238, 0.28), transparent 68%),
+    radial-gradient(420px 300px at 100% 100%, rgba(139, 92, 246, 0.32), transparent 70%),
+    linear-gradient(160deg, #050913, #0c1730);
+  color: #c3d0e4;
+}
+
+.login-aside h2 {
+  color: #f8fafc;
+}
+
+.login-aside p {
+  color: #b6c5dc;
+}
+
+.login-benefits i {
+  color: var(--nexus-accent);
+}
+
+.login-form h3 {
+  color: #f8fafc;
+}
+
+.login-form__hint {
+  color: var(--nexus-muted);
+}
+
+.field-group label {
+  color: #c3d0e4;
+}
+
+/* --------------------------------------------------------------------------
+   Carrito (panel lateral y carrito de venta)
+   -------------------------------------------------------------------------- */
+
+.carrito-drawer .p-drawer-header,
+.carrito-drawer .p-drawer-footer {
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+.carrito-articulo,
+.carrito-item {
+  border-bottom-color: rgba(148, 163, 184, 0.1);
+}
+
+.carrito-articulo img,
+.carrito-item img {
+  background-color: #0b1526;
+  border-color: var(--nexus-border);
+}
+
+.carrito-item__name {
+  color: #f1f5f9;
+}
+
+.carrito-item__meta {
+  color: var(--nexus-muted);
+}
+
+.carrito-item__price {
+  color: #f8fafc;
+}
+
+.carrito-totals {
+  background-color: #0a1322;
+  border-top-color: rgba(148, 163, 184, 0.14);
+}
+
+.carrito-total-row {
+  color: var(--nexus-muted);
+}
+
+.carrito-total-row--strong {
+  color: #f8fafc;
+}
+
+.qty {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: #0b1526;
+}
+
+.qty button {
+  background-color: #12203a;
+  color: #dbe6f7;
+}
+
+.qty button:hover:not(:disabled) {
+  background-color: rgba(34, 211, 238, 0.2);
+  color: #fff;
+}
+
+.qty span {
+  color: #eef4ff;
+}
+
+.carrito-section {
+  border-top-color: rgba(148, 163, 184, 0.12);
+}
+
+.carrito-section h6 {
+  color: #8fa3c0;
+}
+
+.payment-option {
+  background-color: #0c1728;
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+}
+
+.payment-option:hover {
+  border-color: rgba(34, 211, 238, 0.6);
+}
+
+.payment-option.is-active {
+  border-color: var(--nexus-accent);
+  background-color: rgba(34, 211, 238, 0.14);
+  color: #a5f3fc;
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35);
+}
+
+.payment-panel {
+  background-color: #0a1322;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+.payment-panel__label {
+  color: #8fa3c0;
+}
+
+.payment-account {
+  background-color: #0c1728;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.payment-note {
+  color: var(--nexus-muted);
+}
+
+.payment-locked {
+  background-color: rgba(251, 146, 60, 0.1);
+  border-color: rgba(251, 146, 60, 0.42);
+}
+
+.payment-locked > i,
+.payment-locked h6 {
+  color: #fdba74;
+}
+
+.payment-locked p {
+  color: #fed7aa;
+}
+
+.payment-success {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #a7f3d0;
+}
+
+.qr-demo {
+  background-color: #fff;
+}
+
+.qr-demo span.is-on {
+  background-color: #050813;
+}
+
+.branch-scope-note {
+  background-color: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.45);
+  color: #a5f3fc;
+}
+
+/* --------------------------------------------------------------------------
+   Paginación, estados y avisos
+   -------------------------------------------------------------------------- */
+
+.catalog-pagination__btn,
+.tabla-paginacion__btn {
+  background-color: #0d1729;
+  border-color: var(--nexus-border);
+  color: #cbd5e1;
+}
+
+.catalog-pagination__btn:hover:not(:disabled),
+.tabla-paginacion__btn:hover:not(:disabled) {
+  border-color: var(--nexus-accent);
+  background-color: rgba(34, 211, 238, 0.14);
+  color: #a5f3fc;
+}
+
+.catalog-pagination__btn.is-active,
+.tabla-paginacion__btn.is-active {
+  border-color: transparent;
+  background: linear-gradient(140deg, #22d3ee, #8b5cf6);
+  color: #04121c;
+  box-shadow: 0 8px 18px rgba(34, 211, 238, 0.28);
+}
+
+.tabla-paginacion__info {
+  color: var(--nexus-muted);
+}
+
+.empty-state {
+  color: var(--nexus-muted);
+}
+
+.empty-state__icon {
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--nexus-accent-strong);
+}
+
+.skeleton-card {
+  background: linear-gradient(100deg, #0e1a2e 20%, #16243c 40%, #0e1a2e 60%);
+  background-size: 200% 100%;
+}
+
+.toast-card {
+  background-color: #0d1729;
+  border-color: rgba(148, 163, 184, 0.2);
+  color: var(--nexus-text);
+}
+
+.toast-card__text {
+  color: #e8eefb;
+}
+
+.toast-card__close {
+  color: var(--nexus-muted);
+}
+
+.toast-card--info .toast-card__icon {
+  color: var(--nexus-accent-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Pie
+   -------------------------------------------------------------------------- */
+
+.nexus-footer {
+  background:
+    radial-gradient(700px 240px at 15% -80px, rgba(34, 211, 238, 0.16), transparent 70%),
+    radial-gradient(600px 240px at 90% 0%, rgba(139, 92, 246, 0.14), transparent 70%),
+    #040a15;
+  color: #93a4c0;
+}
+
+.nexus-footer::before {
+  background: linear-gradient(90deg, #22d3ee, #8b5cf6 45%, transparent 85%);
+}
+
+.nexus-footer a {
+  color: #93a4c0;
+}
+
+.nexus-footer a:hover {
+  color: var(--nexus-accent-strong);
+}
+
+.nexus-footer__bottom {
+  border-top-color: rgba(148, 163, 184, 0.12);
+  color: #7f8fa8;
+}
+
+/* --------------------------------------------------------------------------
+   Móvil · hasta 767.98 px (el APK y el teléfono)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+  body {
+    font-size: 14.5px;
+  }
+
+  /* Dos tarjetas por fila en el teléfono: el catálogo se recorre más rápido
+     que con una tarjeta por fila y la foto no ocupa media pantalla. */
+  .product-grid > [class*='col-'] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .product-card--compact .product-card__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .product-card--compact .product-card__title {
+    font-size: 0.78rem;
+  }
+
+  .product-card--compact .price {
+    font-size: 0.85rem;
+  }
+
+  .product-card__footer .btn {
+    width: auto;
+  }
+
+  .nexus-hero {
+    padding: 2.2rem 0 2.4rem;
+  }
+
+  .nexus-hero__title {
+    font-size: 1.75rem;
+  }
+
+  .nexus-hero__text {
+    font-size: 0.92rem;
+  }
+
+  .page-shell {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+  }
+
+  .login-shell {
+    padding: 1.1rem 0 1.8rem;
+  }
+
+  .login-card {
+    border-radius: 20px;
+  }
+
+  /* Objetivos táctiles cómodos */
+  .btn,
+  .p-button {
+    min-height: 44px;
+  }
+
+  .btn-sm,
+  .p-button-sm {
+    min-height: 36px;
+  }
+
+  .form-control,
+  .form-select,
+  .p-inputtext,
+  .p-select {
+    min-height: 44px;
+  }
+
+  .nexus-nav__inner {
+    min-height: 62px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-stat__value {
+    font-size: 1.1rem;
+  }
+
+  .catalog-head__title {
+    font-size: 1.35rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet · 768 px a 1023.98 px
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .product-grid > [class*='col-'] {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+  }
+
+  .nexus-hero {
+    padding: 2.8rem 0 3rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Catálogo en escritorio: controlo el ancho desde acá porque las columnas de
+   Bootstrap (col-md/lg/xl) quedaban pisadas por la regla base de .col-6 y el
+   catálogo mostraba solo dos tarjetas por fila.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .product-grid > [class*='col-'] {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .product-grid > [class*='col-'] {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+}
+
+@media (min-width: 1600px) {
+  .product-grid > [class*='col-'] {
+    flex: 0 0 16.6667%;
+    max-width: 16.6667%;
+  }
+}
